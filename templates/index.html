@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickStudy Book Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <header>
+    <div class="header-content">
+      <h1>QuickStudy Book Finder</h1>
+      <p>Search for study books by title or subject using the Open Library API.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <form id="search-form" autocomplete="off">
+        <label>
+          Search
+          <input type="text" id="query" placeholder="e.g. operating systems" required>
+        </label>
+        <label>
+          Search by
+          <select id="search-type">
+            <option value="title">Title</option>
+            <option value="subject">Subject</option>
+          </select>
+        </label>
+        <label>
+          Min year
+          <input type="number" id="min-year" placeholder="2005" min="1800" max="2099">
+        </label>
+        <button type="submit" id="submit-btn">Search</button>
+      </form>
+      <div class="extra-controls">
+        <label>
+          Sort by
+          <select id="sort-by">
+            <option value="relevance">Relevance</option>
+            <option value="title">Title (A–Z)</option>
+            <option value="year_desc">Newest first</option>
+            <option value="year_asc">Oldest first</option>
+          </select>
+        </label>
+      </div>
+      <div id="status" role="status"></div>
+    </section>
+
+    <section id="results" class="results"></section>
+    <nav id="pagination" class="pagination"></nav>
+  </main>
+
+  <footer>
+    <p>Data from <a href="https://openlibrary.org/developers/api" target="_blank" rel="noopener">Open Library API</a>
+    </p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+
+</html>
